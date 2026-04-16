@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nano-vllm-ascend"
+version = "0.1.0"
+description = "NPU (Ascend) platform plugin for nano-vllm"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "nano-vllm>=0.2.0",
+    "torch-npu>=2.1.0",
+]
+
+[project.entry-points."nanovllm.platform_plugins"]
+ascend = "nanovllm_ascend:register"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["nanovllm_ascend*"]
